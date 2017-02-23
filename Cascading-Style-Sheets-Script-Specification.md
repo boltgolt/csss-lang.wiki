@@ -169,7 +169,7 @@ Arithmetic operations take 2 values and perform an operation, after which only 1
 | + | Addition |
 | - | Subtraction |
 | * | Multiplication |
-| / | Sivision |
+| / | Division |
 | % | Modulus |
 | ^ | Exponentiation |
 
