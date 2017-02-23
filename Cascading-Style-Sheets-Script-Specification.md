@@ -24,13 +24,13 @@ This page defines all aspects of the Cascading Style Sheets Script language, abb
          * [IDs](#412-ids)
          * [Classes](#413-classes)
          * [Attributes](#414-attributes)
-     * [Element properties](#42-element-properties)
+    * [Element properties](#42-element-properties)
          * [The `content` property](#421-the-content-property)
-     * [Nesting elements](#43-nesting-elements)
- * [Micelanious](#5-micelanious)
-     * [Requiring another file](#51-requiring-another-file)
-     * [Comments](#52-comments)
-     * [CSS prefixes](#53-css-prefixes)
+    * [Nesting elements](#43-nesting-elements)
+* [Miscellaneous](#5-miscellaneous)
+    * [Requiring another file](#51-requiring-another-file)
+    * [Comments](#52-comments)
+    * [CSS prefixes](#53-css-prefixes)
 
 
 ***
