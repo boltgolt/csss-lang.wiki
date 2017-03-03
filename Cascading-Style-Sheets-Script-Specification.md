@@ -1,6 +1,6 @@
-_First draft, 23-02-17_
+_Second draft, 03-03-17_
 
-This page defines all aspects of the Cascading Style Sheets Script language, abbreviated to CSSS. CSSS builds upon the CSS syntax with new parts to allow server-side rendering of HTML, complete with styling. 
+This page defines all aspects of the Cascading Style Sheets Script language, abbreviated to CSSS. CSSS builds upon the CSS syntax with new parts to allow server-side generating of HTML, complete with styling. 
 
 #### Table of contents
 
@@ -38,7 +38,7 @@ This page defines all aspects of the Cascading Style Sheets Script language, abb
 
 ## 1 Control flow statements
 
-Normally a script is executed from the top to the bottom, however control flow statements can alter the flow of execution of the script. In CSSS, all control flow statements start with an `@` symbol.
+Normally a script is executed from the top to the bottom, however, control flow statements can alter the flow of execution of the script. In CSSS, all control flow statements start with an `@` symbol.
 
 The `if`, `elif` and `else` blocks can also be used within elements, see below.
 
@@ -55,12 +55,12 @@ The `if`, `elif` and `else` blocks can also be used within elements, see below.
 The expression used has to return a boolean, but can otherwise be anything. For example:
 
 ```css
-@if (8 > 7) {
+@if (8 < 7) {
     /* Code entered here never gets run */
 }
 ```
 
-In this case, the code within the `if` block is not executed, as `8 > 7` is false.
+In this case, the code within the `if` block is not executed, as `8 < 7` results into false.
 
 ### 1.2 `elif` statement
 
@@ -77,7 +77,7 @@ In this case, the code within the `if` block is not executed, as `8 > 7` is fals
  
 ### 1.3 `else` statement
 
-The `else` statement's block of code is run when all the previous `if` (or `elif`) statements did not execute. Therefore it has to be directly below a code block of either one. `else` should be the last statement in a `if`-`elif`-`else` chain and can not be followed by an `elif`.
+The `else` statement's block of code is run when all the previous `if` (or `elif`) statements did not execute. Therefore it has to be directly below a code block of either one. `else` should be the last statement in an `if`-`elif`-`else` chain and can not be followed by an `elif`.
 
 ```css
 @if (false) {
@@ -122,7 +122,7 @@ Strings need to be contained in either double quotes (`"content"`) or single quo
 
 #### 2.1.2 Writing an array
 
-An array can be filled with any values (number, CSS unit or string) of any length. It has a syntax very similar to javascript. The values are separated by commas and the entire array is contained within square brackets (`[]`).
+An array can be filled with any value (number, array, boolean, CSS unit or string) of any length. It has a syntax very similar to javascript. The values are separated by commas and the entire array is contained within square brackets (`[]`).
 
 ```
 --var-name: [1, "string", 10vh];
@@ -156,13 +156,13 @@ Reading from an array is also quite simple if you know how to write to an array:
 
 ## 3 Calculations
 
-In CSSS, all mathematical operations have to be done within a `calc()` block, similar to CSS. The the exception to this rule are the parentheses of some control flow statements, which also act as `calc()` blocks.
+In CSSS, all mathematical operations have to be done within a `calc()` block, similar to CSS. The exception to this rule are the parentheses of some control flow statements, which also act as `calc()` blocks.
 
-Most of the syntax here is taken directly from javascript, so anyone familiar with web technologies can learn them as quickly as possible.
+Most of the syntax here is taken directly from javascript, so anyone familiar with web technologies can learn them quickly.
 
 ### 3.1 Arithmetic operations
 
-Arithmetic operations take 2 values and perform an operation, after which only 1 value remains. Values are always read from the left to the right, _regardless of operator type_. The 4 types of arithmetic operations supported are addition, subtraction, multiplication, division, modulus and (unlike javascript) exponentiation. 
+Arithmetic operations take 2 values and perform an operation, after which only 1 value remains. Values are always read from the left to the right, _regardless of operator type_. The 4 types of arithmetic operations supported are addition, subtraction, multiplication, division, modulo and exponentiation. 
 
 | Operator | Type |
 | -------- | ---- |
@@ -170,7 +170,7 @@ Arithmetic operations take 2 values and perform an operation, after which only 1
 | - | Subtraction |
 | * | Multiplication |
 | / | Division |
-| % | Modulus |
+| % | Modulo |
 | ^ | Exponentiation |
 
 Note, however, that strings only support the addition operator. An example of an arithmetic operation would be:
@@ -183,7 +183,7 @@ Of which the result would be  `50px`.  Combining values with different units is 
 
 ### 3.2 Comparison operators
 
-Comparison operators take 2 values and perform an operation, after which only a single boolean remains. There should only be 1 comparison operator per block, but you can start a new parenthesis block if needed.
+Comparison operators take 2 values and perform an operation, after which only a single boolean remains. There should only be 1 comparison operator per block, but you can start a new parenthesis block if needed. So for example, `(false == 8 > 7)` would throw an error, while `(false == (8 > 7))` will execute normally.
 
 | Operator | Type |
 | -------- | ---- |
@@ -194,7 +194,7 @@ Comparison operators take 2 values and perform an operation, after which only a 
 | >= | Greater than or equal to |
 | <= | Less than or equal to |
 
-None of the comparison operators accept strings, and only equal to (`==`) and not equal to (`!=`) accept booleans. All other operators only accept numbers.
+The equal to (`==`) and not equal to (`!=`) comparison operators will compare any type of value, while all other operators only accept numbers.
 
 Remember that the results of a logical operation should never be passed to a property, as they always return a boolean and no CSS property accepts booleans at this time. An example of using a logical operator could be:
 
@@ -214,7 +214,7 @@ Logical operators take 2 booleans and return a single boolean. There can be mult
 | \|\| | Or |
 | ! | Not |
 
-Just like logical comparison operations, the results of a logical operation should never be passed to a property, as they always return a boolean. An example of using a logical operator could be:
+Just like logical operations, the results of a logical operation should never be passed to a property, as they always return a boolean. An example of using a logical operator could be:
 
 ```css
 calc(!true || false)
@@ -226,7 +226,7 @@ Which would return `false`.
 
 Elements allow scripts to add HTML elements to the output HTML. They consist of a CSS selector with a block of CSS properties. 
 
-New elements are always added after the last element in the body tag. All other html, like the doctype and head element, will be added automatically. The syntax is as follows:
+New elements are always added after the last element in the body tag. All other HTML, like the doctype and head element, will be added automatically. The syntax is as follows:
 
 ```css
 selector {
@@ -240,7 +240,7 @@ The selector defines the type of element that will be added to the HTML. The sel
 
 #### 4.1.1 Tag names
 
-This is the name of the HTML5 tag and should start with a letter (`[a-zA-Z]`) optionally followed by alphanumeric characters (`[a-zA-Z0-9]`). An example of this would be:
+This is the name of the HTML5 tag and should start with a letter (`[a-zA-Z]`), optionally followed by alphanumeric characters (`[a-zA-Z0-9]`). An example of this would be:
 
 ```css
 div
@@ -254,12 +254,6 @@ Element IDs are added to the HTML element by adding a hashtag followed by alphan
 div#id1
 ```
 
-To add another ID to the HTML, simply add another hashtag:
-
-```css
-div#id1#id2
-```
-
 IDs should be unique for the entire document, and should therefore never be used in a loop.
 
 #### 4.1.3 Classes
@@ -270,7 +264,7 @@ Element classes are added to the HTML element by adding a dot (`.`) followed by 
 div.class1
 ```
 
-To add another class to the element, simply add another hashtag:
+To add another class to the element, simply add another dot:
 
 ```css
 div.class1.class2
@@ -278,7 +272,7 @@ div.class1.class2
 
 #### 4.1.4 Attributes
 
-Adding attributes is a little more complicated than the others, they start with an opening bracket (`[`) followed by the attribute name. The name can contain alphanumeric characters, dashes or underscores (`[a-zA-Z0-9_-]`). After the name should be a single equality sign (`=`), followed by the attribute value as string, or a `calc()` block that returns a string. Finally, the whole thing ends with a closing bracket (`]`).
+Adding attributes is a little more complicated than the others, they start with an opening bracket (`[`) followed by the attribute name. The name can contain alphanumeric characters, dashes or underscores (`[a-zA-Z0-9_-]`). After the name should be a single equality sign (`=`), followed by the attribute value as a string, or a `calc()` block that returns a string. Finally, the whole thing ends with a closing bracket (`]`).
 
 In short the syntax comes down to `[name="value"]`. For example:
 
@@ -296,9 +290,9 @@ There is no requirement to start a custom attribute with the `data-` prefix, but
 
 ### 4.2 Element properties
 
-An element property sets the CSS property for the HTML element. This should start with the property name, which should only contain letters and dashes (`[a-zA-Z-]`), followed by a colon colon (`:`). After that follows the property value, which can be either a number, string, value (such as a color) or `calc()` block. The property terminates at the final semicolon (`;`).
+An element property sets the CSS property for the HTML element. This should start with the property name, which should only contain letters and dashes (`[a-zA-Z-]`), followed by a colon (`:`). After that follows the property value, which can be either a number, string, value (such as a color) or `calc()` block. The property terminates at the final semicolon (`;`).
 
-In short the syntax comes down to `property: value;`. For example:
+In short, the syntax comes down to `property: value;`. For example:
 
 ```css
 border-width: 2px;
@@ -334,7 +328,7 @@ Which will output the following HTML:
 
 ### 5.1 Requiring another file
 
-To import other scripts into the current script, use the `@require` keyword followed by the name and path of the script in single of double quotes (`['"]`) and terminated with a semicolon (`;`). For example:
+To import other scripts into the current script, use the `@require` keyword followed by the name and path of the script in single or double quotes (`['"]`) and terminated with a semicolon (`;`). For example:
 
 ```css
 @require "scripts/header.csss";
