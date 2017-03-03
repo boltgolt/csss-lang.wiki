@@ -173,7 +173,9 @@ Arithmetic operations take 2 values and perform an operation, after which only 1
 | % | Modulo |
 | ^ | Exponentiation |
 
-Note, however, that strings only support the addition operator. An example of an arithmetic operation would be:
+Note, however, that strings only support the addition operator. When adding any non-string value to a string the value will be converted to a string and appended to the string.
+
+An example of an arithmetic operation would be:
 
 ```css
 calc(40px + 60px / 2)
