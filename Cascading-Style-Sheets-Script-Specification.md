@@ -55,7 +55,7 @@ The `if`, `elif` and `else` blocks can also be used within elements, see below.
 The expression used has to return a boolean, but can otherwise be anything. For example:
 
 ```css
-@if (8 < 7) {
+@if (calc(8 < 7)) {
     /* Code entered here never gets run */
 }
 ```
