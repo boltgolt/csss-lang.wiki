@@ -336,6 +336,8 @@ To import other scripts into the current script, use the `@require` keyword foll
 @require "scripts/header.csss";
 ```
 
+The path should _always_ be relative to the file calling it.
+
 ### 5.2 Comments
 
 Comments work exactly the same as they do in CSS, they open with `/*` and close with `*/`. For example:
